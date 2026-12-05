@@ -1,0 +1,375 @@
+.formulario {
+  font-family: "Segoe UI", system-ui, Arial, sans-serif;
+  color: #2b2f1a;
+  text-align: left;
+}
+
+.formulario h1,
+.formulario h2,
+.confirmacion h3 {
+  font-family: "Perpetua Titling MT", serif;
+  color: var(--oliva-oscuro);
+  text-align: center;
+}
+
+/* ----- Tarjeta de confirmación ----- */
+.confirmacion {
+  max-width: 640px;
+  margin: 40px auto;
+  background: #fff;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 10px 34px rgba(59, 66, 32, 0.18);
+}
+
+.confirmacion > header {
+  padding: 26px 20px 28px;
+  text-align: center;
+  background: linear-gradient(135deg, var(--oliva-oscuro) 0%, var(--oliva) 100%);
+  border-bottom: 3px solid var(--dorado);
+}
+
+.confirmacion h2 {
+  margin: 12px 0 0;
+  font-size: clamp(22px, 5vw, 32px);
+  font-weight: 600;
+  letter-spacing: 1px;
+  color: #fff;
+}
+
+.rama {
+  width: 150px;
+  fill: none;
+  stroke: #e0c584;
+  stroke-width: 1.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.confirmacion-cuerpo {
+  padding: 26px 20px 30px;
+}
+
+.confirmacion-cuerpo > p {
+  text-align: center;
+}
+
+.confirmacion h3 {
+  margin: 0 0 22px;
+  font-size: clamp(20px, 4.5vw, 26px);
+  font-weight: 600;
+  outline: none;
+}
+
+@media (min-width: 576px) {
+  .confirmacion-cuerpo {
+    padding: 32px 44px 40px;
+  }
+}
+
+/* ----- Pasos ----- */
+.pasos {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin: 0 0 30px;
+  padding: 0;
+  list-style: none;
+  font-size: 0.85rem;
+  text-align: center;
+  color: #5d6147;
+}
+
+.pasos li {
+  padding-top: 8px;
+  border-top: 3px solid var(--oliva-claro);
+}
+
+.pasos .hecho {
+  border-color: var(--dorado);
+}
+
+.pasos [aria-current] {
+  font-weight: 600;
+  color: var(--oliva-oscuro);
+}
+
+.asistencia {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.asistencia button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 22px 8px;
+  border: 1px solid #c3c9a6;
+  border-radius: 16px;
+  background: #fff;
+  color: var(--oliva-oscuro);
+  font-size: 1.1rem;
+  font-weight: 600;
+  transition: background-color 0.2s, border-color 0.2s;
+}
+
+.asistencia button:hover,
+.asistencia button[aria-pressed="true"] {
+  background: var(--crema);
+  border-color: var(--dorado);
+}
+
+.asistencia .icono {
+  width: 92px;
+  height: 92px;
+  padding: 16px;
+  margin-bottom: 18px;
+}
+
+/* ----- Personas ----- */
+.persona {
+  margin-bottom: 16px;
+  padding: 16px 16px 2px;
+  border-radius: 16px;
+  background: var(--crema);
+}
+
+.persona-titulo {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  min-height: 40px;
+  margin-bottom: 6px;
+}
+
+.persona h4 {
+  margin: 0;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--oliva);
+}
+
+.btn-agregar {
+  width: 100%;
+  padding: 14px;
+  border: 2px dashed #b4bb92;
+  border-radius: 16px;
+  background: none;
+  color: var(--oliva-oscuro);
+  font-weight: 600;
+}
+
+.btn-agregar:hover {
+  background: var(--crema);
+}
+
+.navegacion {
+  display: flex;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.navegacion [type="submit"] {
+  flex: 1;
+}
+
+.gracias {
+  text-align: center;
+}
+
+.gracias .icono {
+  width: 110px;
+  height: 110px;
+  padding: 20px;
+  margin: 8px 0 24px;
+}
+
+.gracias h3 {
+  margin-bottom: 8px;
+}
+
+.gracias ul {
+  margin: 0 0 24px;
+  padding: 0;
+  list-style: none;
+  font-weight: 600;
+}
+
+/* ----- Campos ----- */
+.campo {
+  display: block;
+  width: 100%;
+  margin: 0 0 18px;
+}
+
+.campo > span,
+.campo > legend {
+  display: block;
+  float: none;
+  font-size: 1rem;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+.formulario .form-control {
+  padding: 11px 14px;
+  border: 1px solid #c3c9a6;
+  border-radius: 10px;
+}
+
+.formulario .form-control::placeholder {
+  color: #70745c;
+}
+
+.formulario .form-control:focus {
+  border-color: var(--oliva);
+  box-shadow: 0 0 0 3px rgba(92, 102, 51, 0.25);
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.chip {
+  position: relative;
+  cursor: pointer;
+}
+
+.chip input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.chip span {
+  display: block;
+  padding: 9px 16px;
+  border: 1px solid #c3c9a6;
+  border-radius: 22px;
+  background: #fff;
+  transition: background-color 0.15s;
+}
+
+.chip input:checked + span {
+  background: var(--oliva);
+  border-color: var(--oliva);
+  color: #fff;
+}
+
+.chip input:focus-visible + span,
+.formulario button:focus-visible,
+.interruptor input:focus-visible {
+  outline: 3px solid var(--dorado);
+  outline-offset: 2px;
+}
+
+.interruptor,
+.opcion {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 40px;
+  margin-bottom: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.interruptor {
+  justify-content: space-between;
+}
+
+.interruptor input {
+  appearance: none;
+  flex: none;
+  width: 48px;
+  height: 28px;
+  border-radius: 14px;
+  background: #a3a98a;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.interruptor input::before {
+  content: "";
+  display: block;
+  width: 22px;
+  height: 22px;
+  margin: 3px;
+  border-radius: 50%;
+  background: #fff;
+  transition: transform 0.2s;
+}
+
+.interruptor input:checked {
+  background: var(--oliva);
+}
+
+.interruptor input:checked::before {
+  transform: translateX(20px);
+}
+
+.opcion input {
+  accent-color: var(--oliva);
+  width: 18px;
+  height: 18px;
+}
+
+/* ----- Botones y avisos ----- */
+.btn-oliva {
+  padding: 12px 24px;
+  border: 2px solid var(--oliva-oscuro);
+  border-radius: 30px;
+  background: var(--oliva-oscuro);
+  color: #fff;
+  font-weight: 600;
+  transition: background-color 0.2s;
+}
+
+.btn-oliva:hover:not(:disabled) {
+  background: var(--oliva);
+}
+
+.btn-oliva.claro {
+  background: #fff;
+  color: var(--oliva-oscuro);
+}
+
+.btn-oliva.claro:hover:not(:disabled) {
+  background: var(--oliva-claro);
+}
+
+.btn-oliva:disabled {
+  opacity: 0.5;
+}
+
+.btn-texto {
+  border: 0;
+  background: none;
+  color: var(--oliva);
+  text-decoration: underline;
+  padding: 8px;
+}
+
+.aviso-prueba,
+.aviso-error {
+  padding: 10px 14px;
+  border-radius: 8px;
+  font-size: 0.95rem;
+}
+
+.aviso-prueba {
+  background: #f6ecc8;
+  color: #594713;
+}
+
+.aviso-error {
+  margin-top: 16px;
+  background: #f8e1dc;
+  color: #842615;
+}

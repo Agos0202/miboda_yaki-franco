@@ -1,0 +1,250 @@
+.organizador {
+  width: 100%;
+  max-width: 1200px;
+  min-height: 100vh;
+  margin: 0 auto;
+  padding: 24px 16px 60px;
+}
+
+.organizador.ingreso {
+  max-width: 420px;
+  text-align: center;
+  padding-top: 18vh;
+}
+
+.organizador.ingreso h2 {
+  font-size: 1.2rem;
+  margin-bottom: 28px;
+}
+
+.organizador header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.organizador h1 {
+  font-size: clamp(24px, 5vw, 36px);
+  margin: 0;
+}
+
+.resumen {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 32px;
+  margin-bottom: 24px;
+}
+
+.resumen dt {
+  font-weight: 400;
+  font-size: 0.9rem;
+}
+
+.resumen dd {
+  font-size: 1.7rem;
+  font-weight: 600;
+  line-height: 1.1;
+  margin: 0;
+  color: var(--oliva-oscuro);
+}
+
+.organizador nav {
+  display: flex;
+  overflow-x: auto;
+  border-bottom: 2px solid var(--oliva-claro);
+  margin-bottom: 20px;
+}
+
+.organizador nav button {
+  border: 0;
+  border-bottom: 3px solid transparent;
+  background: none;
+  padding: 10px 16px;
+  white-space: nowrap;
+  color: inherit;
+}
+
+.organizador nav button[aria-current] {
+  border-color: var(--oliva-oscuro);
+  font-weight: 600;
+}
+
+.organizador ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.organizador small {
+  display: block;
+  color: #5d6147;
+}
+
+.organizador h3 {
+  margin: 0;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--oliva-oscuro);
+}
+
+.organizador li > div {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.organizador li p {
+  margin: 4px 0 0;
+}
+
+.organizador .canciones {
+  white-space: pre-line;
+}
+
+.organizador .invitados {
+  padding-top: 12px;
+}
+
+.invitados li {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--oliva-claro);
+}
+
+.vacio,
+.ayuda {
+  color: #5d6147;
+  margin: 12px 0;
+}
+
+.barra-mesas {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 12px;
+}
+
+.barra-mesas .campo {
+  width: 160px;
+  margin: 0;
+}
+
+.mesas {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 16px;
+  align-items: start;
+}
+
+.mesa {
+  background: #fff;
+  border: 1px solid #c3c9a6;
+  border-radius: 12px;
+  padding: 14px;
+}
+
+.mesa.sin-mesa {
+  grid-column: 1 / -1;
+  background: var(--oliva-claro);
+}
+
+.mesa h3 {
+  display: flex;
+  justify-content: space-between;
+}
+
+.mesa h3 span {
+  font-weight: 400;
+  font-size: 0.95rem;
+}
+
+.mesa li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 0;
+  cursor: grab;
+}
+
+.mesa li + li {
+  border-top: 1px solid #e3e6d3;
+}
+
+.sin-mesa ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 8px;
+}
+
+.sin-mesa h3 {
+  margin-bottom: 8px;
+}
+
+.sin-mesa li {
+  background: #fff;
+  border-radius: 8px;
+  padding: 8px 10px;
+}
+
+.mesa select {
+  padding: 6px;
+  border: 1px solid #c3c9a6;
+  border-radius: 8px;
+  background: #fff;
+}
+
+.organizador .modal-content {
+  text-align: left;
+  max-height: 100%;
+  overflow-y: auto;
+}
+
+.acciones {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+}
+
+.filtros {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 18px;
+}
+
+.filtros button {
+  padding: 8px 14px;
+  border: 1px solid #c3c9a6;
+  border-radius: 20px;
+  background: #fff;
+  color: inherit;
+}
+
+.filtros button[aria-pressed="true"] {
+  background: var(--oliva-claro);
+  border-color: var(--oliva-oscuro);
+  font-weight: 600;
+}
+
+.estado {
+  display: inline-block;
+  margin-left: 8px;
+  padding: 1px 10px;
+  border-radius: 12px;
+  font-size: 0.8rem;
+}
+
+.estado.si {
+  background: var(--oliva-claro);
+  color: var(--oliva-oscuro);
+}
+
+.estado.no {
+  background: #f8e1dc;
+  color: #842615;
+}
