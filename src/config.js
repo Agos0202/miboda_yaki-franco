@@ -35,7 +35,7 @@ const config = {
   // aparece como "todavía no disponible".
   // La clave pública puede estar acá; la "secret" / "service_role" NUNCA.
   supabaseUrl: "https://hblxyiycmtugyknjdkzc.supabase.co",
-  supabaseKey: "", // sb_publishable_... (o la clave "anon")
+  supabaseKey: "sb_publishable_zqL9DwgGsbLAgDjWOOpnQA_bANbNnRE",
 };
 
 export default config;

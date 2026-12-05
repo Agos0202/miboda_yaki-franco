@@ -4,6 +4,12 @@ import Confirmacion from "./component/Confirmacion";
 import Organizador from "./component/Organizador";
 import { asignarAlAzar } from "./mesas";
 
+// Los tests nunca usan la base real.
+jest.mock("./config", () => ({
+  __esModule: true,
+  default: { ...jest.requireActual("./config").default, supabaseUrl: "", supabaseKey: "" },
+}));
+
 beforeEach(() => {
   localStorage.clear();
   if (!window.crypto?.getRandomValues) {
