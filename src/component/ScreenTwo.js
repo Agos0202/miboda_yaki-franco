@@ -3,7 +3,14 @@ import Slider from "react-slick";
 import Novio from "../img/yaqueline-franco.jpg";
 import config from "../config";
 import Confirmacion from "./Confirmacion";
-import { IconoBrindis, IconoIglesia, IconoPausa, IconoPlay } from "./Iconos";
+import {
+  IconoBrindis,
+  IconoIglesia,
+  IconoPausa,
+  IconoPlay,
+  IconoTarjeta,
+  IconoVestimenta,
+} from "./Iconos";
 
 import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
@@ -60,11 +67,22 @@ function ScreenTwo() {
       }
     };
 
+    // La canción arranca en el segundo indicado en config, también al repetirla.
+    const irAlInicio = () => {
+      audioPlayer.currentTime = config.inicioCancion;
+      updateProgress();
+    };
+
     if (audioPlayer) {
       audioPlayer.addEventListener("timeupdate", updateProgress);
-      
+      audioPlayer.addEventListener("loadedmetadata", irAlInicio);
+      audioPlayer.addEventListener("ended", irAlInicio);
+      if (audioPlayer.readyState >= 1) irAlInicio();
+
       return () => {
         audioPlayer.removeEventListener("timeupdate", updateProgress);
+        audioPlayer.removeEventListener("loadedmetadata", irAlInicio);
+        audioPlayer.removeEventListener("ended", irAlInicio);
       };
     }
   }, []);
@@ -96,7 +114,7 @@ function ScreenTwo() {
         <div className="music-player">
           <audio id="audioPlayer" preload="metadata">
             <source 
-              src="/Perfect.mp3" 
+              src={encodeURI(config.cancion)}
               type="audio/mpeg"
             />
             Tu navegador no soporta audio HTML5.
@@ -131,12 +149,12 @@ function ScreenTwo() {
       </div>
 
       <div className="w-100 px-3 px-md-5">
-        <p className="texto">
-          Encontrarnos fue maravilloso y queremos que nos acompañes en el momento más importante de nuestras vidas.
-          "DAR EL SÍ PARA SIEMPRE"
+        <p className="texto frase">
+          {config.frase}
         </p>
 
         <div className="cuenta-regresiva">
+          <p className="fecha-grande">{config.fechaLarga.toUpperCase()}</p>
           <h3>Faltan tan solo</h3>
           <div className="tiempo">
             <div className="bloque">
@@ -158,15 +176,14 @@ function ScreenTwo() {
           </div>
         </div>
 
-        {/* Ceremonia y recepción */}
+        {/* Ceremonia, recepción, dress code y tarjeta */}
         <div className="itinerario">
-          <h1>{config.fechaLarga.toUpperCase()}</h1>
           <div className="row w-100 g-4 justify-content-center">
             {[
               { ...config.ceremonia, titulo: "CEREMONIA", Icono: IconoIglesia },
               { ...config.recepcion, titulo: "RECEPCIÓN", Icono: IconoBrindis },
             ].map((e) => (
-              <div className="col-md-5 col-12" key={e.titulo}>
+              <div className="col-lg-3 col-sm-6 col-12" key={e.titulo}>
                 <div className="evento">
                   <e.Icono />
                   <h4 className="itinerariotext">{e.titulo}</h4>
@@ -185,6 +202,21 @@ function ScreenTwo() {
                 </div>
               </div>
             ))}
+            <div className="col-lg-3 col-sm-6 col-12">
+              <div className="evento">
+                <IconoVestimenta />
+                <h4 className="itinerariotext">DRESS CODE</h4>
+                <h5 className="itinerariohora">{config.dressCode.toUpperCase()}</h5>
+              </div>
+            </div>
+            <div className="col-lg-3 col-sm-6 col-12">
+              <div className="evento">
+                <IconoTarjeta />
+                <h4 className="itinerariotext">TARJETA</h4>
+                <h5 className="itinerariohora">{config.valorTarjeta}</h5>
+                <p className="itinerariop detalle-tarjeta">{config.textoTarjeta}</p>
+              </div>
+            </div>
           </div>
         </div>
 

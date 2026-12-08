@@ -18,6 +18,15 @@ const config = {
     mapa: "https://maps.app.goo.gl/cghpUSqmh5tNVsVB6?g_st=ic",
   },
 
+  frase:
+    "La semilla del amor que Dios puso en nuestros corazones ha crecido y llegó el gran momento de unir nuestras vidas para siempre. Te invitamos a acompañarnos en nuestro día especial.",
+  cancion: "/Abel Pintos - El Amor en Mi Vida.mp3", // archivo dentro de public/
+  inicioCancion: 10, // segundo en el que empieza a sonar
+  dressCode: "Elegante",
+  valorTarjeta: "$60.000",
+  textoTarjeta:
+    "Tu presencia es nuestro mejor regalo. Solo te pedimos que abones tu tarjeta.",
+
   menus: ["Clásico", "Vegetariano", "Vegano", "Infantil"],
   restricciones: ["Celiaquía (sin TACC)", "Intolerancia a la lactosa", "Diabetes"],
   maxPersonas: 10, // por confirmación (el mismo límite está en supabase/schema.sql)

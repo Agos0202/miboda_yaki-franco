@@ -38,6 +38,28 @@ export const IconoBrindis = () => (
   </Icono>
 );
 
+export const IconoVestimenta = () => (
+  <Icono>
+    <path d="M32 10v-2a3 3 0 1 1 3 3" />
+    <path d="M32 13 10 29h44z" />
+    <g className="dorado">
+      <path d="M32 40 21 34v12zM32 40l11-6v12z" />
+      <circle cx="32" cy="40" r="2" />
+    </g>
+  </Icono>
+);
+
+export const IconoTarjeta = () => (
+  <Icono>
+    <rect x="9" y="17" width="46" height="30" rx="4" />
+    <path d="M9 25h46M15 39h14M15 35h8" />
+    <path
+      className="dorado"
+      d="M44 40c-3-2.200-5-4-5-6.200a2.600 2.600 0 0 1 5-1 2.600 2.600 0 0 1 5 1c0 2.200-2 4-5 6.200z"
+    />
+  </Icono>
+);
+
 export const IconoCarta = () => (
   <Icono>
     <path d="M10 18h44v30H10zM10 19l22 17 22-17M10 47l16-15.500M54 47 38 31.500" />
