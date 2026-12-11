@@ -497,6 +497,10 @@ html, body {
   line-height: 1.5;
 }
 
+.detalle-tarjeta + .itinerariohora {
+  margin-top: 10px;
+}
+
 /* ----- Regalos ----- */
 .regalo {
   border: 3px solid var(--oliva-oscuro);

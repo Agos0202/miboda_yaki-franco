@@ -114,7 +114,7 @@ function ScreenTwo() {
         <div className="music-player">
           <audio id="audioPlayer" preload="metadata">
             <source 
-              src={encodeURI(config.cancion)}
+              src={`${encodeURI(config.cancion)}#t=${config.inicioCancion}`}
               type="audio/mpeg"
             />
             Tu navegador no soporta audio HTML5.
@@ -122,7 +122,14 @@ function ScreenTwo() {
           <div className="player-controls">
             <button 
               className="btn-player btn-play" 
-              onClick={() => document.getElementById('audioPlayer').play()}
+              onClick={() => {
+                const audio = document.getElementById('audioPlayer');
+                // Si todavía no pasó el segundo de inicio, arrancar desde ahí.
+                if (audio.currentTime < config.inicioCancion) {
+                  audio.currentTime = config.inicioCancion;
+                }
+                audio.play();
+              }}
               aria-label="Reproducir"
             >
               <IconoPlay />
@@ -213,8 +220,8 @@ function ScreenTwo() {
               <div className="evento">
                 <IconoRegalo />
                 <h4 className="itinerariotext">REGALO</h4>
-                <h5 className="itinerariohora">{config.valorTarjeta}</h5>
                 <p className="itinerariop detalle-tarjeta">{config.textoTarjeta}</p>
+                <h5 className="itinerariohora">{config.valorTarjeta}</h5>
                 <button
                   type="button"
                   className="btn btn-ubicacion"
