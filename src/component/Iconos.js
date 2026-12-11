@@ -60,6 +60,17 @@ export const IconoTarjeta = () => (
   </Icono>
 );
 
+export const IconoRegalo = () => (
+  <Icono>
+    <rect x="10" y="24" width="44" height="9" rx="1.500" />
+    <path d="M14 33v21h36V33" />
+    <g className="dorado">
+      <path d="M32 24v30" />
+      <path d="M32 24c-4-7-15-9-14-3 .7 3 7 3 14 3zM32 24c4-7 15-9 14-3-.7 3-7 3-14 3z" />
+    </g>
+  </Icono>
+);
+
 export const IconoCarta = () => (
   <Icono>
     <path d="M10 18h44v30H10zM10 19l22 17 22-17M10 47l16-15.500M54 47 38 31.500" />

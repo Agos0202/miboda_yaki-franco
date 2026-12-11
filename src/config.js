@@ -35,9 +35,14 @@ const config = {
   // Copiar las fotos en public/fotos/ y listarlas: ["/fotos/1.jpg", "/fotos/2.jpg"]
   fotos: [],
 
-  // Datos para regalos. null = la sección no se muestra.
+  // Datos bancarios para pagar la tarjeta (botón en "Regalo").
+  // null = el botón se ve, pero avisa que los datos llegan pronto.
   // Ejemplo: { titular: "...", cbu: "...", alias: "..." }
-  banco: null,
+  banco: {
+    titular: "Franco Emmanuel Fleury",
+    cbu: "0000003100028882247683",
+    alias: "boda.yf2027",
+  },
 
   // Conexión con Supabase (pasos en supabase/schema.sql). Vacíos: en la
   // computadora funciona en modo prueba y en la web publicada el formulario

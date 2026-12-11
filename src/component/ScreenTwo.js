@@ -8,7 +8,7 @@ import {
   IconoIglesia,
   IconoPausa,
   IconoPlay,
-  IconoTarjeta,
+  IconoRegalo,
   IconoVestimenta,
 } from "./Iconos";
 
@@ -211,10 +211,17 @@ function ScreenTwo() {
             </div>
             <div className="col-lg-3 col-sm-6 col-12">
               <div className="evento">
-                <IconoTarjeta />
-                <h4 className="itinerariotext">TARJETA</h4>
+                <IconoRegalo />
+                <h4 className="itinerariotext">REGALO</h4>
                 <h5 className="itinerariohora">{config.valorTarjeta}</h5>
                 <p className="itinerariop detalle-tarjeta">{config.textoTarjeta}</p>
+                <button
+                  type="button"
+                  className="btn btn-ubicacion"
+                  onClick={() => setIsBancoOpen(true)}
+                >
+                  Datos bancarios
+                </button>
               </div>
             </div>
           </div>
@@ -237,22 +244,6 @@ function ScreenTwo() {
             </div>
           </div>
         )}
-
-        {/* Regalos */}
-        {config.banco && (
-          <div className="regalo">
-            <p className="regalo-texto">
-              Tu presencia es el regalo más importante.
-              Si aun así querés obsequiarnos algo, preferimos transferencia.
-            </p>
-            <button
-              className="btn btn-light btn-lg btn-regalo"
-              onClick={() => setIsBancoOpen(true)}
-            >
-              Ver datos bancarios
-            </button>
-          </div>
-        )}
       </div>
 
       {isBancoOpen && (
@@ -266,9 +257,15 @@ function ScreenTwo() {
           <div className="modal-content" onClick={(e) => e.stopPropagation()}>
             <h3 className="modal-title">Datos bancarios</h3>
             <div className="modal-body">
-              <p><strong>CBU:</strong> {config.banco.cbu}</p>
-              <p><strong>Alias:</strong> {config.banco.alias}</p>
-              <p><strong>Nombre de la cuenta:</strong> {config.banco.titular}</p>
+              {config.banco ? (
+                <>
+                  <p><strong>CVU:</strong> {config.banco.cbu}</p>
+                  <p><strong>Alias:</strong> {config.banco.alias}</p>
+                  <p><strong>Nombre de la cuenta:</strong> {config.banco.titular}</p>
+                </>
+              ) : (
+                <p>Muy pronto vas a encontrar acá los datos para transferir.</p>
+              )}
             </div>
             <button
               className="btn btn-light btn-lg btn-modal-close"
